@@ -1,0 +1,100 @@
+WEBVTT
+
+00:00:00.430 --> 00:00:02.430
+Watch the pin.
+
+00:00:02.750 --> 00:00:06.280
+You see those little squares
+sliding underneath it?
+
+00:00:06.340 --> 00:00:08.030
+[A few plucked notes.]
+
+00:00:08.040 --> 00:00:11.270
+This bird began with a story from Trigger.
+
+00:00:11.550 --> 00:00:15.850
+Two old sewing machines
+are always a beat apart.
+
+00:00:16.040 --> 00:00:20.530
+Somehow, together,
+they stitch a bird that can fly.
+
+00:00:20.890 --> 00:00:24.970
+In the first cut, Trigger spotted
+a flicker in the cloth.
+
+00:00:25.130 --> 00:00:28.410
+To find it, we had to separate
+two kinds of motion.
+
+00:00:28.620 --> 00:00:32.590
+OpenAI Codex wrote the animation
+in Blender.
+
+00:00:32.810 --> 00:00:34.960
+Each needle follows the music.
+
+00:00:35.060 --> 00:00:35.980
+Listen.
+
+00:00:36.000 --> 00:00:37.830
+[Wooden taps alternate.]
+
+00:00:37.890 --> 00:00:40.190
+First they take turns.
+
+00:00:40.900 --> 00:00:42.020
+And now?
+
+00:00:42.060 --> 00:00:44.040
+[A knock. The tune returns.]
+
+00:00:44.070 --> 00:00:46.910
+Fourteen pairs of stitches close the seam.
+
+00:00:47.230 --> 00:00:49.980
+Now, look at the fabric itself.
+
+00:00:50.570 --> 00:00:54.250
+For this test, we gave the wing
+a bold check pattern.
+
+00:00:54.460 --> 00:00:57.310
+Both sides show the same movement.
+
+00:00:57.710 --> 00:01:01.690
+On the left, the texture reads
+each point’s current position.
+
+00:01:01.820 --> 00:01:04.380
+The wing moves through the pattern.
+
+00:01:05.840 --> 00:01:10.850
+On the right, we saved each point’s
+position before the wing bent.
+
+00:01:11.200 --> 00:01:15.910
+In Blender, feed that stored vector
+into the texture.
+
+00:01:16.500 --> 00:01:18.190
+Try the fold again.
+
+00:01:18.890 --> 00:01:22.330
+The same two lines still cross
+under the pin.
+
+00:01:22.900 --> 00:01:26.570
+Trigger wanted the red and gold threads
+to tie in midair.
+
+00:01:26.680 --> 00:01:28.030
+[Two soft taps.]
+
+00:01:28.080 --> 00:01:29.300
+There.
+
+00:01:29.380 --> 00:01:34.890
+[The last low note fades.]

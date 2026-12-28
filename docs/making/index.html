@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en" data-title-zh="跟住一枚别针 · 动画〈慢一针〉制作花絮"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#09232a">
+<title>Watch the Pin · Making A Stitch Behind</title>
+<meta name="description" content="How can a moving wing keep its weave? A 96-second animated visit to the making of A Stitch Behind, with English narration and English and Chinese captions.">
+<meta property="og:title" content="Watch the Pin · Trigger">
+<meta property="og:description" content="Follow a single point on a cloth wing, from a flickering first cut to a flying bird.">
+<meta property="og:type" content="video.other">
+<meta property="og:image" content="https://triggerrr666.github.io/a-stitch-behind/making/assets/poster.png">
+<meta property="og:image:width" content="1920"><meta property="og:image:height" content="1080">
+<meta property="og:video" content="https://triggerrr666.github.io/a-stitch-behind/making/assets/watch-the-pin.mp4">
+<meta property="og:video:type" content="video/mp4"><meta property="og:video:width" content="1920"><meta property="og:video:height" content="1080">
+<link rel="icon" type="image/svg+xml" href="../assets/loop.svg">
+<link rel="stylesheet" href="../assets/theatre.css">
+<link rel="preload" as="font" type="font/woff2" href="../assets/fonts/fraunces-italic.woff2" crossorigin>
+<link rel="preload" as="image" href="assets/cover.jpg" imagesrcset="assets/cover-small.jpg 960w, assets/cover.jpg 1920w" imagesizes="(max-width:490px) 100vw, (max-width:1260px) 92vw, 1160px">
+<script src="assets/wave.js" defer></script><script src="../assets/player.js" defer></script>
+</head>
+<body><main>
+<header>
+  <div class="identity"><img class="loop" src="../assets/loop.svg" alt=""><h1 data-zh="跟住一枚别针">Watch the Pin</h1><span class="by" data-zh="Trigger 作品">by Trigger</span></div>
+  <nav aria-label="Options"><a id="lang" lang="zh-Hans" href="#zh" aria-label="中文">中文</a>
+  <a class="download" href="assets/watch-the-pin.mp4" download="Trigger-Watch-the-Pin.mp4" aria-label="Download film as MP4" data-label="下载 MP4 影片"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span data-zh="下载影片">Download film</span></a></nav>
+</header>
+<section class="cinema" aria-label="Watch the Pin" data-label="跟住一枚别针">
+  <div class="stage" id="stage">
+    <video id="film" data-kind="essay" width="1920" height="1080" controls playsinline preload="none" aria-label="Watch the Pin, an animated making-of film by Trigger" data-label="跟住一枚别针，Trigger 的动画制作花絮" poster="assets/cover.jpg" src="assets/watch-the-pin.mp4">
+      <track label="English" srclang="en" kind="captions" src="assets/pin.en.vtt">
+      <track label="中文" srclang="zh" kind="captions" src="assets/pin.zh.vtt">
+      <a href="assets/watch-the-pin.mp4" data-zh="打开影片">Open film</a>
+    </video>
+    <button hidden type="button" id="start" aria-label="Play film, 1 minute 36 seconds" data-label="播放影片，1 分 36 秒">
+      <img id="cover" src="assets/cover.jpg" srcset="assets/cover-small.jpg 960w, assets/cover.jpg 1920w" sizes="(max-width:490px) 100vw, (max-width:1260px) 92vw, 1160px" width="1920" height="1080" fetchpriority="high" loading="eager" decoding="sync" alt="">
+      <span class="watch"><i><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M7 4.8a1 1 0 0 1 1.51-.86L22 12.14a1 1 0 0 1 0 1.72L8.51 22.06A1 1 0 0 1 7 21.2Z"/></svg></i><span class="watch-copy"><strong data-zh="播放影片">Play film</strong><small data-zh="1 分 36 秒　英文旁白">1:36　English narration</small></span></span>
+    </button>
+    <p class="failure" hidden role="status"><span data-zh="暂时无法播放。">Playback is unavailable.</span> <a href="assets/watch-the-pin.mp4" data-zh="直接打开影片">Open the film directly</a></p>
+  </div>
+  <section hidden id="score" aria-label="Jump to a moment in the film" data-label="按时间跳转到对应镜头">
+    <div class="strip">
+      <button type="button" id="toggle" aria-label="Play" data-label="播放">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path id="playIcon" d="M7 4 20 12 7 20z"/><path id="pauseIcon" d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg>
+      </button>
+      <time id="current">0:00</time>
+      <div class="thread">
+        <svg viewBox="0 0 2112 100" preserveAspectRatio="none" aria-hidden="true" id="envelope">
+        <defs><clipPath id="elapsed"><rect id="completed" width="0" height="100"/></clipPath></defs>
+        <path id="steps" fill="none" stroke-width="2.4" stroke="currentColor" />
+        <use href="#steps" color="#f2bc62" clip-path="url(#elapsed)" />
+        </svg><span id="needle" aria-hidden="true"></span>
+        <input type="range" min="0" max="96" step="0.0416666666666667" value="0" id="scrub" aria-label="Seek through the film" data-label="拖动波形定位" aria-valuetext="0:00">
+      </div>
+      <time>1:36</time>
+      <button type="button" id="captions" aria-label="Captions" data-label="旁白和声音字幕" aria-pressed="false">
+        <svg viewBox="0 0 28 24" aria-hidden="true"><rect x="1.5" y="3.25" width="25" height="17.5" rx="3"/><path d="M12 9a3.6 3.6 0 0 0-6 3 3.6 3.6 0 0 0 6 3M22 9a3.6 3.6 0 0 0-6 3 3.6 3.6 0 0 0 6 3"/></svg>
+      </button>
+    </div>
+    <div id="chapters">
+      <button type="button" data-time="0"><span data-zh="看别针">The pin</span><time>0:00</time></button>
+      <button type="button" data-time="35"><span data-zh="听落针">The beat</span><time>0:35</time></button>
+      <button type="button" data-time="54.5"><span data-zh="比格纹">The test</span><time>0:54</time></button>
+      <button type="button" data-time="70.75"><span data-zh="设纹理">The fix</span><time>1:10</time></button>
+    </div>
+  </section>
+</section>
+<section class="notes">
+  <p class="lede" data-zh="同一只翅膀在弯。为什么只有一边的格纹滑过别针？">Two views of the same wing. Why do the checks slip beneath the pin in only one of them?</p>
+  <details id="credits">
+    <summary><span data-zh="制作方法与 AI 分工">How it works and use of AI</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12H20M12 4V20"/></svg></summary>
+    <div class="notes-grid">
+      <section><h2 data-zh="复现布纹实验">Try the cloth test</h2>
+        <p data-zh="在布料还平整时，给网格上的每个点保存一个向量，记录它的起始位置。我们把这个属性命名为 cotton_uv。网格开始弯曲后，不再覆盖这个值。">Before bending the cloth, save each mesh point’s starting position in a vector attribute. We called ours cotton_uv. Keep the value unchanged as the mesh bends.</p>
+        <p data-zh="在 Blender 着色器编辑器中添加一个「属性」节点，填写 cotton_uv，把「向量」输出接到「波浪纹理」的「向量」输入。试着弯曲网格，跟住一个点，看那里的格纹交点会不会滑走。">In Blender’s Shader Editor, add an Attribute node named cotton_uv. Connect its Vector output to the Vector input on a Wave Texture. Bend the mesh and follow one point. Does the same crossing stay under it?</p>
+        <p data-zh="放大的格纹是示意用的测试图案。两边共享 252 个三维姿态。曲线记录了固定点处一组条纹的偏移。正片还提高了分辨率和帧率，并做了轻微降噪。">The enlarged checks are a test print. Both views share 252 poses. The plots track the shift of one set of stripes at the pin. The film also uses a higher resolution and frame rate and gentle noise reduction.</p>
+      </section>
+      <section><h2 data-zh="谁做了什么">Behind the scenes</h2>
+        <p data-zh="Trigger 提出了两台旧缝纫机错拍、最后合缝出布鸟的故事，选定了红金双线在空中打结的结尾，也指出了初剪中闪动的细节。">Trigger imagined two old sewing machines missing a beat and stitching a bird together. Trigger chose the knot in the sky and noticed the flicker in an early cut.</p>
+        <p data-zh="OpenAI Codex 编写了 Blender 动画和这部花絮的三维演示程序，按原曲编排动作、剪辑并混音。OpenAI Sound 生成了器乐和英文旁白。OpenAI ImageGen 创作的单曲封面为原片提供了色彩参考。">OpenAI Codex wrote the Blender animation and 3D demonstrations, timed the motion to the score, edited the film and mixed the audio. OpenAI Sound generated the English narration and instrumental. OpenAI ImageGen made the single artwork that informed the film’s palette.</p>
+        <a href="assets/pin.en.vtt" download="Watch-the-Pin.en.vtt">English CC</a><a lang="zh-Hans" href="assets/pin.zh.vtt" download="Watch-the-Pin.zh.vtt">中文字幕</a>
+      </section>
+    </div>
+  </details>
+</section>
+<footer><span data-zh="Trigger 作品">A film by Trigger</span><div><a href="assets/poster.png" download="Trigger-Watch-the-Pin.png" data-zh="下载海报">Download poster</a><a href="screen/" data-zh="独立播放器" id="screen">Player only</a></div></footer>
+</main></body></html>
