@@ -8,6 +8,9 @@
   const making=film.dataset.kind==='essay';
   const pageTitle=document.title, zhTitle=document.documentElement.dataset.titleZh;
   const pair=q('[data-pair]');
+  const quality=q('#quality'), slow=q('#slow');
+  const hd=film.getAttribute('src');
+  let isSmall=false, waitTimer=null, restoreRate=null;
   let ccIntent=null;
   const titles=all('[data-zh]'), labels=all('[data-label]');
   titles.forEach(node=>node.dataset.en=node.textContent);
@@ -49,7 +52,46 @@
     lang.setAttribute('aria-label',lang.textContent);lang.href=zh?'#en':'#zh';
     q('#screen').href=zh?'screen/#zh':'screen/';
     q('.download').title=q('.download').getAttribute('aria-label');
-    playStatus();setCC(show);
+    playStatus();setCC(show);describeQuality();
+  }
+  function describeQuality(){
+    if(!quality)return;
+    quality.textContent=isSmall?'540p':'1080p';
+    const label=isSmall
+      ? (zh?'当前为 540p，切换到 1080p 高清版':'Playing at 540p. Switch to 1080p HD')
+      : (zh?'当前为 1080p，切换到 540p 省流版':'Playing at 1080p. Switch to the smaller 540p version');
+    quality.title=label;
+    quality.setAttribute('aria-label',label);
+  }
+  function clearSlowNotice(){
+    clearTimeout(waitTimer);waitTimer=null;
+    if(slow)slow.hidden=true;
+  }
+  function maybeSlow(){
+    if(!slow||isSmall||film.paused||waitTimer!==null)return;
+    waitTimer=setTimeout(()=>{
+      waitTimer=null;
+      if(!isSmall&&!film.paused&&film.readyState<3)slow.hidden=false;
+    },3500);
+  }
+  function swapQuality(){
+    const resume=!film.paused&&!film.ended;
+    const at=film.ended?0:pending??film.currentTime;
+    if(hasStarted)ccIntent=cc.getAttribute('aria-pressed')==='true';
+    const rate=restoreRate??film.playbackRate;
+    const started=hasStarted;
+    if(document.activeElement===slow)quality.focus({preventScroll:true});
+    clearSlowNotice();
+    film.pause();
+    cancelAnimationFrame(lastFrame);
+    isSmall=!isSmall;describeQuality();
+    pending=at>0?at:null;
+    restoreRate=rate;
+    film.preload=started?'auto':'none';
+    film.setAttribute('src',isSmall?quality.dataset.small:hd);
+    film.load();
+    move(at);
+    if(resume)start();
   }
   function draw(){
     const points=stitchAmplitude, n=points.length;
@@ -123,13 +165,21 @@
   film.addEventListener('loadedmetadata',()=>{
     // WebKit can reset programmatically selected tracks while loading a new source.
     if(ccIntent!==null)setCC(ccIntent);
+    if(restoreRate!==null){film.playbackRate=restoreRate;restoreRate=null;}
     if(pending!==null){const t=pending;pending=null;film.currentTime=t;}
     move(film.currentTime);
   });
+  if(quality&&slow){
+    quality.addEventListener('click',swapQuality);
+    slow.addEventListener('click',swapQuality);
+    film.addEventListener('waiting',maybeSlow);
+    film.addEventListener('stalled',maybeSlow);
+    ['playing','canplay','pause','ended','error'].forEach(name=>film.addEventListener(name,clearSlowNotice));
+  }
   film.addEventListener('play',()=>{
     reveal();playStatus();cancelAnimationFrame(lastFrame);sync();
   });
-  film.addEventListener('pause',()=>{playStatus();cancelAnimationFrame(lastFrame);move(film.currentTime);});
+  film.addEventListener('pause',()=>{playStatus();cancelAnimationFrame(lastFrame);move(pending??film.currentTime);});
   film.addEventListener('seeked',()=>move(film.currentTime));
   film.addEventListener('ended',()=>{playStatus();move(total);});
   film.addEventListener('error',()=>{
@@ -140,6 +190,7 @@
   if(film.canPlayType('video/mp4')&&!film.error){
     film.controls=false;
     enter.hidden=false;q('#score').hidden=false;
+    if(quality&&slow)quality.hidden=false;
     locale();move(0);draw();
     if(window.ResizeObserver)new ResizeObserver(draw).observe(line);
     else window.addEventListener('resize',draw);

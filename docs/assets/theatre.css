@@ -100,3 +100,14 @@ footer .paired:hover{text-decoration:underline}
  footer a{display:inline-flex;align-items:center;min-height:40px}
  .notes{padding-bottom:28px}
 }
+#quality{font-size:13px;font-weight:640;font-variant-numeric:tabular-nums;width:52px;border:1px solid #477079;border-radius:5px;height:34px;color:var(--cream)}
+#quality:hover{color:var(--gold);border-color:var(--gold)}
+#slow{display:block;text-align:left;font-size:15px;color:var(--gold);margin:0 auto 13px;min-height:38px;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:490px){#quality{width:46px;font-size:12px}.thread{min-width:44px}}
+@media(max-width:355px){.strip{gap:4px}.thread{margin-inline:0}#quality{width:43px}}
+@media(max-width:408px){
+ #film[data-kind=essay]+#start .watch{left:11px;bottom:9px;gap:8px}
+ #film[data-kind=essay]+#start .watch i{width:39px}
+ #film[data-kind=essay]+#start .watch strong{font-size:14px}
+ #film[data-kind=essay]+#start .watch small{font-size:11.5px}
+}
