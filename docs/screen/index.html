@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>A Stitch Behind · Trigger</title>
+<meta name="description" content="A short animated film by Trigger. Two sewing machines learn to listen.">
+<link rel="icon" type="image/svg+xml" href="../assets/loop.svg">
+<style>*{box-sizing:border-box;margin:0}html,body{height:100%;overflow:hidden;background:#020507;color:#f4e6c8}video{display:block;width:100%;height:100%;object-fit:contain;background:#020507 url(../assets/cover.jpg) center/contain no-repeat}video.started{background-image:none}video::cue{color:#fff6e2;background:#05161be6}a{color:inherit}p{position:fixed;inset:35% 0 auto;text-align:center;font:16px/2 system-ui;background:#06171ce8;padding:14px}</style>
+</head><body>
+<video src="../assets/a-stitch-behind.mp4" poster="../assets/cover.jpg" aria-label="A Stitch Behind, a short film by Trigger" playsinline controls preload="metadata">
+<track label="English" srclang="en" kind="captions" src="../assets/sound.en.vtt">
+<track label="中文" srclang="zh" kind="captions" src="../assets/sound.zh.vtt">
+<a href="../assets/a-stitch-behind.mp4">Download the film</a>
+</video>
+<p hidden><a href="../assets/a-stitch-behind.mp4">Open the film directly</a></p>
+<script>
+const movie=document.querySelector('video'),issue=document.querySelector('p');
+if(location.hash==='#zh'){
+  document.documentElement.lang='zh-Hans';document.title='慢一针 · Trigger';
+  movie.setAttribute('aria-label','慢一针，Trigger 的动画短片');
+  issue.firstElementChild.textContent='直接打开影片';
+}
+movie.addEventListener('playing',()=>movie.classList.add('started'),{once:true});
+function failure(){issue.hidden=false}
+movie.addEventListener('error',failure);if(movie.error)failure();
+</script>
+</body></html>

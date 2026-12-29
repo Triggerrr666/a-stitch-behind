@@ -1,4 +1,10 @@
-# Watch the Pin
+# A Stitch Behind
+
+[Watch the music film](https://triggerrr666.github.io/a-stitch-behind/) · [慢一针](https://triggerrr666.github.io/a-stitch-behind/#zh)
+
+Two old sewing machines, always a beat apart, learn to listen before they stitch. A wordless 3D short by Trigger with an original score. 2 min 12 s.
+
+## Watch the Pin
 
 [Watch the making-of film](https://triggerrr666.github.io/a-stitch-behind/making/) · [跟住一枚别针](https://triggerrr666.github.io/a-stitch-behind/making/#zh)
 

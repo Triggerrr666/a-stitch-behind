@@ -1,9 +1,86 @@
 <!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Watch the Pin · Trigger</title><meta name="color-scheme" content="dark">
-<meta property="og:image" content="https://triggerrr666.github.io/a-stitch-behind/making/assets/poster.png">
-<link rel="canonical" href="making/">
-<script>location.replace("making/"+(location.hash==="#zh"?"#zh":""))</script>
-<noscript><meta http-equiv="refresh" content="0;url=making/"></noscript>
-</head><body style="background:#09232a;color:#f4e6c8"><a style="color:inherit" href="making/">Watch the Pin · Trigger</a></body></html>
+<html lang="en" data-title-zh="慢一针 · Trigger 的动画短片"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#09232a">
+<title>A Stitch Behind · A short film by Trigger</title>
+<meta name="description" content="Two old sewing machines, always a beat apart, learn to listen before they stitch. A 132-second animated short by Trigger. Watch with sound.">
+<meta property="og:title" content="A Stitch Behind · Trigger">
+<meta property="og:description" content="A miniature workshop, a broken rhythm, and a bird made of cloth.">
+<meta property="og:type" content="video.other">
+<meta property="og:image" content="https://triggerrr666.github.io/a-stitch-behind/assets/poster.png">
+<meta property="og:image:width" content="1920"><meta property="og:image:height" content="1080">
+<meta property="og:video" content="https://triggerrr666.github.io/a-stitch-behind/assets/a-stitch-behind.mp4">
+<meta property="og:video:type" content="video/mp4"><meta property="og:video:width" content="1920"><meta property="og:video:height" content="1080">
+<link rel="icon" type="image/svg+xml" href="assets/loop.svg">
+<link rel="stylesheet" href="assets/theatre.css">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/fraunces-italic.woff2" crossorigin>
+<link rel="preload" as="image" href="assets/cover.jpg" imagesrcset="assets/cover-small.jpg 960w, assets/cover.jpg 1920w" imagesizes="(max-width:490px) 100vw, (max-width:1260px) 92vw, 1160px">
+<script src="assets/wave.js" defer></script><script src="assets/player.js" defer></script>
+</head>
+<body><main>
+<header>
+  <div class="identity"><img class="loop" src="assets/loop.svg" alt=""><h1 data-zh="慢一针">A Stitch Behind</h1><span class="by" data-zh="Trigger 作品">by Trigger</span></div>
+  <nav aria-label="Options"><a id="lang" lang="zh-Hans" href="#zh" aria-label="中文">中文</a>
+  <a class="download" href="assets/a-stitch-behind.mp4" download="Trigger-A-Stitch-Behind.mp4" aria-label="Download film as MP4" data-label="下载 MP4 影片"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span data-zh="下载影片">Download film</span></a></nav>
+</header>
+<section class="cinema" aria-label="A Stitch Behind" data-label="慢一针">
+  <div class="stage" id="stage">
+    <video id="film" width="1920" height="1080" controls playsinline preload="none" aria-label="A Stitch Behind, a short film by Trigger" data-label="慢一针，Trigger 的无对白动画短片" poster="assets/cover.jpg" src="assets/a-stitch-behind.mp4">
+      <track label="English" srclang="en" kind="captions" src="assets/sound.en.vtt">
+      <track label="中文" srclang="zh" kind="captions" src="assets/sound.zh.vtt">
+      <a href="assets/a-stitch-behind.mp4" data-zh="打开影片">Open film</a>
+    </video>
+    <button hidden type="button" id="start" aria-label="Play film, 2 minutes 12 seconds" data-label="播放影片，2 分 12 秒">
+      <img id="cover" src="assets/cover.jpg" srcset="assets/cover-small.jpg 960w, assets/cover.jpg 1920w" sizes="(max-width:490px) 100vw, (max-width:1260px) 92vw, 1160px" width="1920" height="1080" fetchpriority="high" loading="eager" decoding="sync" alt="">
+      <span class="watch"><i><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M7 4.8a1 1 0 0 1 1.51-.86L22 12.14a1 1 0 0 1 0 1.72L8.51 22.06A1 1 0 0 1 7 21.2Z"/></svg></i><span class="watch-copy"><strong data-zh="播放影片">Play film</strong><small data-zh="2 分 12 秒　建议开声音">2:12　Sound on</small></span></span>
+    </button>
+    <p class="failure" hidden role="status"><span data-zh="暂时无法播放。">Playback is unavailable.</span> <a href="assets/a-stitch-behind.mp4" data-zh="直接打开影片">Open the film directly</a></p>
+  </div>
+  <section hidden id="score" aria-label="Jump to a moment in the score" data-label="按原声跳转到对应镜头">
+    <div class="strip">
+      <button type="button" id="toggle" aria-label="Play" data-label="播放">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path id="playIcon" d="M7 4 20 12 7 20z"/><path id="pauseIcon" d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg>
+      </button>
+      <time id="current">0:00</time>
+      <div class="thread">
+        <svg viewBox="0 0 2112 100" preserveAspectRatio="none" aria-hidden="true" id="envelope">
+        <defs><clipPath id="elapsed"><rect id="completed" width="0" height="100"/></clipPath></defs>
+        <path id="steps" fill="none" stroke-width="2.4" stroke="currentColor" />
+        <use href="#steps" color="#f2bc62" clip-path="url(#elapsed)" />
+        </svg><span id="needle" aria-hidden="true"></span>
+        <input type="range" min="0" max="132" step="0.0416666666666667" value="0" id="scrub" aria-label="Seek through the score" data-label="拖动原声波形定位" aria-valuetext="0:00">
+      </div>
+      <time>2:12</time>
+      <button type="button" id="quality" data-small="assets/compact.mp4" aria-controls="film" hidden>1080p</button>
+      <button type="button" id="captions" aria-label="Sound captions" data-label="声音字幕" aria-pressed="false">
+        <svg viewBox="0 0 28 24" aria-hidden="true"><rect x="1.5" y="3.25" width="25" height="17.5" rx="3"/><path d="M12 9a3.6 3.6 0 0 0-6 3 3.6 3.6 0 0 0 6 3M22 9a3.6 3.6 0 0 0-6 3 3.6 3.6 0 0 0 6 3"/></svg>
+      </button>
+    </div>
+    <button type="button" id="slow" hidden data-zh="加载较慢，点此切换到 540p 省流版">Slow connection? Switch to the smaller 540p version</button>
+    <div id="chapters">
+      <button type="button" data-time="0"><span data-zh="错拍">Out of step</span><time>0:00</time></button>
+      <button type="button" data-time="59.25"><span data-zh="散线">The break</span><time>0:59</time></button>
+      <button type="button" data-time="72"><span data-zh="回应">The reply</span><time>1:12</time></button>
+      <button type="button" data-time="98.5"><span data-zh="起飞">First flight</span><time>1:38</time></button>
+    </div>
+  </section>
+</section>
+<section class="notes">
+  <p class="lede" data-zh="两台旧缝纫机总差一拍。它们得先听见对方，才能一起缝出一只会飞的鸟。">Two old sewing machines, always a beat apart, have to learn to listen before they can make a bird fly.</p>
+  <details id="credits">
+    <summary><span data-zh="创作与 AI 制作说明">Credits and use of AI</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12H20M12 4V20"/></svg></summary>
+    <div class="notes-grid">
+      <section><h2 data-zh="从一个停顿开始">A pause in the music</h2>
+        <p data-zh="Trigger 定下了两台老机器错拍、合缝出布鸟的故事，也决定让红线和金线跟着鸟飞远，在空中打个结。">Trigger imagined two old sewing machines stitching a bird together. For the ending, Trigger chose to let the bird carry two loose threads into the sky. On the last wooden tap, the red and gold ends tie themselves into a knot.</p>
+        <p data-zh="第 59 秒，接缝散开。第 72 秒，一声轻敲试探着响起，另一台等过一个间隙才回应。两台机器最后一起缝了十四对针脚。">At 0:59 the seam comes apart. At 1:12 a tentative tap leaves room for an answer. Fourteen pairs of stitches bring the two halves together.</p>
+      </section>
+      <section><h2 data-zh="制作分工">Making the film</h2>
+        <p data-zh="OpenAI Codex 设计镜头、编写 Blender 三维场景和动画程序。每台机器的手轮、挑线杆和针共用同一节拍，布纹跟着翅膀弯曲。Cycles 以每秒 24 帧渲染。">OpenAI Codex planned the shots and wrote the Blender code. Each machine has its own clock driving its wheel, take-up arm and needle. The wings flex with the cloth. Cycles rendered 24 frames per second.</p>
+        <p data-zh="OpenAI Sound 根据文字说明生成完整原创器乐，没有参考录音或人声。Codex 用 Python 调整音量，用 FFmpeg 合成。OpenAI ImageGen 制作的单曲封面提供了色彩和材质参考。">OpenAI Sound generated the instrumental from a text brief without reference audio or vocals. Codex adjusted levels in Python and assembled the film in FFmpeg. The single artwork made with OpenAI ImageGen informed the palette and textures.</p>
+      </section>
+    </div>
+  </details>
+</section>
+<footer><a class="paired" href="making/" data-pair="making/" data-zh="观看制作花絮 ↗">Watch the making of ↗</a><div><a href="assets/poster.png" download="Trigger-A-Stitch-Behind.png" data-zh="下载剧照">Download still</a><a href="screen/" data-zh="独立播放器" id="screen">Player only</a></div></footer>
+</main></body></html>
